@@ -69,7 +69,7 @@ function Login() {
       }
     }
     getApi("auth").post(
-      "api/v1/session/auth",
+      "api/v1/session/",
       {
         telegram_init_data: telegramInitData,
         bot_name: params.get("bot_name"),
@@ -110,7 +110,7 @@ function Login() {
                     return;
                   }
                   const res = await getApi("auth").post(
-                    "api/v1/session/auth",
+                    "api/v1/session/",
                     {
                       telegram_auth_data: auth_data,
                       fingerprint: fpData,
