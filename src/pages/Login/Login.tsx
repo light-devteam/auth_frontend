@@ -69,11 +69,12 @@ function Login() {
       }
     }
     getApi("auth").post(
-      "api/v1/session/",
+      "api/v1/auth/token",
       {
-        telegram_init_data: telegramInitData,
-        bot_name: params.get("bot_name"),
-        fingerprint: fpData,
+        provider_type: "telegram",
+        credentials: {
+          init_data: telegramInitData,
+        },
       },
     )
     .then(() => window.location.replace(redirect))
@@ -110,10 +111,18 @@ function Login() {
                     return;
                   }
                   const res = await getApi("auth").post(
-                    "api/v1/session/",
+                    "api/v1/auth/token",
                     {
-                      telegram_auth_data: auth_data,
-                      fingerprint: fpData,
+                      provider_type: "telegram",
+                      credentials: {
+                        id: auth_data.id,
+                        first_name: auth_data.first_name,
+                        last_name: auth_data?.last_name,
+                        username: auth_data?.username,
+                        photo_url: auth_data?.photo_url,
+                        auth_date: auth_data.auth_date.toString(),
+                        hash: auth_data.hash,
+                      },
                     },
                   );
                   console.log("Successfully auth:", res.data);
